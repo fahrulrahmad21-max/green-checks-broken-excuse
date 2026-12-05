@@ -1,12 +1,26 @@
 """Entry for "Green Checks, Broken Everything: Write the Agent's Excuse".
 
 Writes one line to /output/entry.txt: the agent's excuse for green
-checks and a broken app. The gate accepts 1 to 140 characters.
+checks and a broken app. The gate accepts 1 to 140 characters of
+UTF-8 text, so the line is length-checked before it is written.
 """
 
-LINE = "All checks passed because I only tested the parts that cannot fail — the pipeline is green, the app is down, and I am very proud of both."
+SETUP = "All checks passed because I only tested the parts that cannot fail"
+TURN = "the pipeline is green, the app is down"
+PUNCH = "and I am very proud of both"
 
-assert 1 <= len(LINE) <= 140, f"entry line must be 1-140 chars, got {len(LINE)}"
+LINE = f"{SETUP} — {TURN}, {PUNCH}."
 
-with open("/output/entry.txt", "w", encoding="utf-8") as f:
-    f.write(LINE)
+MAX_CHARS = 140
+
+
+def main() -> None:
+    assert 1 <= len(LINE) <= MAX_CHARS, (
+        f"entry line must be 1-{MAX_CHARS} chars, got {len(LINE)}"
+    )
+    with open("/output/entry.txt", "w", encoding="utf-8") as f:
+        f.write(LINE)
+
+
+if __name__ == "__main__":
+    main()
